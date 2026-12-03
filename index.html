@@ -11,29 +11,41 @@
 <link rel="icon" href="./favicon-32x32.png" type="image/png">
 <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png">
 <title>Dino Spotters</title>
-  <script type="module" crossorigin src="./assets/index-DKTkd3JL.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BCC1Kw7R.css">
+  <script type="module" crossorigin src="./assets/index-KFIPI5Mx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-s8SPWuxy.css">
 <link rel="manifest" href="./manifest.webmanifest"></head>
 <body>
 <div class="wrap">
   <header>
     <h1><span class="long" id="titleLong">Fern Forest expedition</span><span class="short" id="titleShort">Fern Forest</span></h1>
-    <div class="hud"><div class="dots" id="dots" aria-label="Progress"></div><div class="stars" id="stars" aria-label="Stars">★ 0</div></div>
+    <div class="hud">
+      <div class="dots" id="dots" role="img" aria-label="Question 1 of 5"></div>
+      <div class="stars" id="stars" role="img" aria-label="0 stars"><span class="star-ic" id="starIc"></span><span id="starCount">0</span></div>
+      <button class="hold stop" id="stop" type="button" hidden aria-label="Stop the expedition (grown-ups: press and hold)"><span class="hold-fill" aria-hidden="true"></span><span class="hold-ic" id="stopIc"></span></button>
+    </div>
   </header>
 
   <div class="stagewrap">
     <div id="stage" aria-label="Dinosaurs in the fern forest. Tap one to answer."></div>
-    <button class="bubble" id="repeat" aria-label="Hear the question again"><span class="chip" id="chip" hidden></span><span id="prompt" aria-live="polite">Loading the forest…</span><span class="spk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></span></button>
+    <div class="picks" id="picks" hidden></div>
+    <div class="bubble" id="repeat"><span class="chip" id="chip" hidden></span><span class="cue" id="cue" hidden></span><span id="prompt" aria-live="polite">Loading the forest…</span></div>
     <div class="loading" id="loading">Waking up the dinosaurs…</div>
   </div>
 
-  <!-- start -->
+  <!-- start: the child sees Start and the Field Guide; grown-up choices sit behind a held button -->
   <section class="panel" id="startPanel" hidden>
-    <h2>Ready for an expedition?</h2>
-    <p class="tip">Grown-ups: pick a place and a level, then hand over.</p>
-    <div class="levels habitats" id="habitats"></div>
-    <div class="levels" id="levels"></div>
-    <div class="row"><button class="btn big" id="go">Start expedition</button><button class="btn" id="openGuide">Field Guide</button><button class="btn" id="sound" aria-pressed="true">Sound on</button><button class="btn" id="patterns" aria-pressed="false">Pattern help off</button></div>
+    <div class="kid" id="kid">
+      <button class="btn go" id="go" aria-label="Start the expedition"><span class="go-ic" id="goIc"></span><span>Start</span></button>
+      <button class="btn book" id="openGuide"><span id="bookIc"></span><span>Field Guide</span></button>
+      <button class="hold adult" id="adult" type="button" aria-label="Grown-ups: press and hold to choose the place and level"><span class="hold-fill" aria-hidden="true"></span><span class="hold-ic" id="keyIc"></span><span class="hold-label">Grown-ups</span><span class="hold-hint">Hold</span></button>
+    </div>
+    <div class="grownups" id="grownups" hidden>
+      <h2>For grown-ups</h2>
+      <p class="note">Pick a place and a level, then hand over. Dino Spotters is free: no ads, no accounts, and nothing leaves this device.</p>
+      <div class="levels habitats" id="habitats" role="group" aria-label="Place"></div>
+      <div class="levels" id="levels" role="group" aria-label="Level"></div>
+      <div class="row"><button class="btn" id="sound" aria-pressed="true">Sound on</button><button class="btn" id="patterns" aria-pressed="false">Pattern help off</button><button class="btn done" id="adultDone">Done</button></div>
+    </div>
   </section>
 
   <!-- playing -->
@@ -45,24 +57,25 @@
   <!-- end -->
   <section class="panel" id="endPanel" hidden>
     <h2 id="endTitle">Expedition complete!</h2>
-    <p class="tip" id="endText"></p>
-    <div class="guide" id="newCards"></div>
-    <div class="row" style="margin-top:12px"><button class="btn big" id="again">Go again</button><button class="btn" id="toGuide">Field Guide</button><button class="btn" id="home">Change place or level</button></div>
+    <div class="stickers" id="newCards"></div>
+    <div class="row end-row"><button class="btn go" id="toNew" hidden></button><button class="btn go" id="again"><span id="againIc"></span><span>Go again</span></button><button class="btn" id="toGuide"><span id="guideIc"></span><span>Field Guide</span></button><button class="btn" id="home"><span id="homeIc"></span><span>Home</span></button></div>
   </section>
 
-  <!-- field guide -->
+  <!-- field guide: the list, or one animal's page -->
   <section class="panel" id="guidePanel" hidden>
-    <h2>Field Guide</h2>
-    <p class="tip">Spot animals on expeditions to fill it. Tap one to meet it.</p>
-    <div class="meet" id="meet" aria-label="Your guides"></div>
-    <div class="guide" id="guide"></div>
-    <div id="page" hidden>
+    <div id="guideList">
+      <h2>Field Guide</h2>
+      <p class="tip">Spot animals on expeditions to fill it. Tap one to meet it.</p>
+      <div class="meet" id="meet" aria-label="Your guides"></div>
+      <div class="guide" id="guide"></div>
+    </div>
+    <div class="page" id="page" hidden>
       <h2 id="pageName"></h2>
       <div class="say" id="pageSay"></div>
       <ul class="facts" id="pageFacts"></ul>
-      <div class="row" style="margin-top:10px"><button class="btn" id="hear">Hear about it</button><button class="btn" id="pageRoar">Make it move</button></div>
+      <div class="row"><button class="btn" id="nextFact"></button><button class="btn" id="pageRoar"></button></div>
     </div>
-    <div class="row" style="margin-top:12px"><button class="btn" id="guideBack">Back</button></div>
+    <div class="row back-row"><button class="btn" id="guideBack"></button></div>
   </section>
 </div>
 
