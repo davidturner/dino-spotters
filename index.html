@@ -6,74 +6,94 @@
 <meta name="theme-color" content="#ead7b0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#211a13" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Spot dinosaurs by colour, name and feature. A free game for children aged 3 to 8, with no ads and no tracking.">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dino Spotters">
 <link rel="icon" href="./favicon-32x32.png" type="image/png">
 <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png">
 <title>Dino Spotters</title>
-  <script type="module" crossorigin src="./assets/index-CdjRutNV.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DqqXHgAV.css">
+  <script type="module" crossorigin src="./assets/index-BF_1JqiB.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-BbLJci5B.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-I0Qpiibl.css">
 <link rel="manifest" href="./manifest.webmanifest"></head>
 <body>
 <div class="wrap">
   <header>
-    <h1><span class="long" id="titleLong">Fern Forest expedition</span><span class="short" id="titleShort">Fern Forest</span></h1>
+    <h1><span class="vh">Dino Spotters: </span><span class="long" id="titleLong">Fern Forest expedition</span><span class="short" id="titleShort">Fern Forest</span></h1>
     <div class="hud">
-      <div class="dots" id="dots" role="img" aria-label="Question 1 of 5"></div>
-      <div class="update" id="update" role="status" aria-live="polite" hidden><span class="update-ring" aria-hidden="true"></span><span class="update-text"></span></div>
+      <div class="dots" id="dots" role="img" aria-label="Question 1 of 5" hidden></div>
+      <div class="update" id="update" role="img" aria-label="Downloading a new version" hidden><span class="update-ring" aria-hidden="true"></span><span class="update-text"></span></div>
       <div class="stars" id="stars" role="img" aria-label="0 stars"><span class="star-ic" id="starIc"></span><span id="starCount">0</span></div>
-      <button class="hold stop" id="stop" type="button" hidden aria-label="Stop the expedition (grown-ups: press and hold)"><span class="hold-fill" aria-hidden="true"></span><span class="hold-ic" id="stopIc"></span></button>
+      <button class="hold stop" id="stop" type="button" hidden aria-label="Stop the expedition (grown-ups: press and hold for 2 seconds)"><span class="hold-fill" aria-hidden="true"></span><span class="hold-ic" id="stopIc"></span></button>
     </div>
   </header>
 
+  <main>
   <div class="stagewrap">
-    <div id="stage" aria-label="Dinosaurs in the fern forest. Tap one to answer."></div>
-    <div class="picks" id="picks" hidden></div>
+    <!-- the bubble comes first so a screen reader hears the question before the animals (it is drawn over the island) -->
     <div class="bubble" id="repeat"><span class="chip" id="chip" hidden></span><span class="cue" id="cue" hidden></span><span id="prompt" aria-live="polite">Loading the island…</span></div>
-    <div class="loading" id="loading">Waking up the dinosaurs…</div>
+    <div id="stage" role="img" aria-label="Dinosaurs in the fern forest. Tap one to answer."></div>
+    <div class="picks" id="picks" role="group" aria-labelledby="prompt" hidden></div>
+    <div class="loading" id="loading" role="status">Waking up the dinosaurs…</div>
+    <div id="trouble" class="trouble" hidden role="alert"><p id="troubleText"></p><button class="btn go" id="retry" type="button">Try again</button></div>
+    <noscript><div class="trouble"><p>Dino Spotters needs JavaScript to open the island. Please turn it on, or try another browser.</p></div></noscript>
   </div>
 
-  <!-- start: the child sees Start and the Field Guide; grown-up choices sit behind a held button -->
+  <!-- start: the child sees Start, the places already open and the Field Guide; grown-up choices sit behind a held
+       button. On the very first launch a grown-up picks the level first (user, 11 Dec 2026). -->
   <section class="panel" id="startPanel" hidden>
+    <div class="first" id="first" role="region" aria-labelledby="firstTitle" hidden>
+      <h2 id="firstTitle" tabindex="-1">Who is playing?</h2>
+      <p class="note">For the grown-up handing over: pick a level. You can change it later under Grown-ups.</p>
+      <div class="levels first-levels" id="firstLevels" role="group" aria-label="Level"></div>
+    </div>
     <div class="kid" id="kid">
+      <div class="places" id="places" role="group" aria-label="Places"></div>
       <button class="btn go" id="go" aria-label="Start the expedition"><span class="go-ic" id="goIc"></span><span>Start</span></button>
       <button class="btn book" id="openGuide"><span id="bookIc"></span><span>Field Guide</span></button>
-      <button class="hold adult" id="adult" type="button" aria-label="Grown-ups: press and hold to choose the place and level"><span class="hold-fill" aria-hidden="true"></span><span class="hold-ic" id="keyIc"></span><span class="hold-label">Grown-ups</span><span class="hold-hint">Hold</span></button>
+      <button class="hold adult" id="adult" type="button" aria-label="Grown-ups: press and hold for 2 seconds to choose the level and settings"><span class="hold-fill" aria-hidden="true"></span><span class="hold-ic" id="keyIc"></span><span class="hold-label">Grown-ups</span><span class="hold-hint">Hold</span></button>
     </div>
-    <div class="grownups" id="grownups" hidden>
-      <h2>For grown-ups</h2>
-      <p class="note">Pick a place and a level, then hand over. Dino Spotters is free: no ads, no accounts, and nothing leaves this device.</p>
-      <p class="version" id="version"></p>
-      <div class="levels habitats" id="habitats" role="group" aria-label="Place"></div>
-      <p class="place-note" id="placeNote"></p>
+    <div class="grownups" id="grownups" role="region" aria-labelledby="grownupsTitle" hidden>
+      <h2 id="grownupsTitle" tabindex="-1">For grown-ups<span class="h2-sub"> · free, no ads, stays on this device</span></h2>
+      <p class="note">Pick a level, then hand over; the child chooses among the places already open. Dino Spotters is free: no ads, no accounts, and nothing leaves this device.</p>
+      <p class="tip-note" id="patternTip" role="status" hidden>Colours were tricky on the last expedition. Pattern help adds stripes and spots to each colour, on the animals and the swatches.</p>
       <div class="levels" id="levels" role="group" aria-label="Level"></div>
-      <div class="row"><button class="btn" id="sound" aria-pressed="true">Sound on</button><button class="btn" id="patterns" aria-pressed="false">Pattern help off</button><button class="btn done" id="adultDone">Done</button></div>
+      <p class="setting-note">Pattern help: stripes and spots for children who mix up colours.</p>
+      <div class="row"><button class="btn" id="sound" aria-label="Sound" aria-pressed="true">Sound on</button><button class="btn" id="patterns" aria-label="Pattern help" aria-pressed="false">Pattern help off</button><button class="btn" id="credits">Credits</button><button class="btn done" id="adultDone">Done</button></div>
+      <p class="version"><span id="version"></span><span id="offline" hidden></span></p>
+    </div>
+    <div class="credits" id="creditsView" role="region" aria-labelledby="creditsTitle" hidden>
+      <h2 id="creditsTitle" tabindex="-1">Credits</h2>
+      <div class="credits-text" id="creditsText"></div>
+      <div class="row back-row"><button class="btn" id="creditsBack"></button></div>
     </div>
   </section>
 
   <!-- playing -->
   <section class="panel" id="playPanel" hidden>
-    <div class="answers" id="answers"></div>
+    <div class="answers" id="answers" role="group" aria-labelledby="prompt"></div>
     <p class="tip" id="playTip">Tap the dinosaur on the island.</p>
   </section>
 
   <!-- end -->
-  <section class="panel" id="endPanel" hidden>
-    <h2 id="endTitle">Expedition complete!</h2>
+  <section class="panel" id="endPanel" aria-labelledby="endTitle" hidden>
+    <h2 id="endTitle">You spotted:</h2>
     <div class="stickers" id="newCards"></div>
     <div class="row end-row"><button class="btn go" id="toNew" hidden></button><button class="btn go" id="again"><span id="againIc"></span><span>Go again</span></button><button class="btn" id="toGuide"><span id="guideIc"></span><span>Field Guide</span></button><button class="btn" id="home"><span id="homeIc"></span><span>Home</span></button></div>
   </section>
 
   <!-- field guide: the list, or one animal's page -->
-  <section class="panel" id="guidePanel" hidden>
+  <section class="panel" id="guidePanel" aria-labelledby="guideTitle" hidden>
     <div id="guideList">
-      <h2>Field Guide</h2>
+      <h2 id="guideTitle" tabindex="-1">Field Guide</h2>
+      <p class="progress" id="guideProgress"></p>
       <p class="tip">Spot animals on expeditions to fill it. Tap one to meet it.</p>
-      <div class="meet" id="meet" aria-label="Your guides"></div>
+      <div class="meet" id="meet" role="group" aria-label="Your guides"></div>
       <div class="guide" id="guide"></div>
     </div>
     <div class="page" id="page" hidden>
-      <h2 id="pageName"></h2>
+      <div class="page-head"><h2 id="pageName" tabindex="-1"></h2><ul class="page-tags" id="pageTags"></ul></div>
       <div class="say" id="pageSay"></div>
       <div class="size" id="pageSize" hidden></div>
       <ul class="facts" id="pageFacts"></ul>
@@ -81,7 +101,34 @@
     </div>
     <div class="row back-row"><button class="btn" id="guideBack"></button></div>
   </section>
+  </main>
 </div>
+<!-- the wordless how-to-play demonstration (src/game.ts): a hand that never takes a tap -->
+<div class="demo" id="demo" aria-hidden="true" hidden><span class="demo-hand" id="demoHand"></span><span class="demo-ring"></span></div>
+<!-- the held buttons' tips ("Hold for 2 seconds", "Press again to open"): seen here, heard through #announce -->
+<p class="hold-tip" id="holdTip" aria-hidden="true" hidden></p>
+<!-- said by a screen reader without being shown: the held buttons' tips and, on a small screen, the Field Guide's fact
+     (src/game.ts announce); a new version downloading, then swapping in (src/update.ts) -->
+<div class="vh" id="announce" aria-live="polite"></div>
+<div class="vh" id="updateNote" role="status"></div>
+<!-- what the clue points at, for a screen reader: the hinted answer is described by it (src/game.ts showHint) -->
+<span id="clueNote" hidden>The clue points here</span>
+<!-- the calm cover while a new version swaps in (src/update.ts) -->
+<div class="updating-cover" id="updatingCover" hidden><p>Updating…</p></div>
 
+<script>
+// Plain script, so it runs even where the game's module can't: Try again reloads, and if the game hasn't started after
+// 15 seconds (a device too old for it, or its script failed to load) the island says so instead of loading for ever.
+(function () {
+  document.getElementById('retry').onclick = function () { location.reload(); };
+  setTimeout(function () {
+    if (document.documentElement.getAttribute('data-started')) return;
+    var trouble = document.getElementById('trouble'), loading = document.getElementById('loading');
+    document.getElementById('troubleText').textContent = 'The island can\u2019t open on this device.';
+    trouble.hidden = false;
+    if (loading) loading.hidden = true;
+  }, 15000);
+})();
+</script>
 </body>
 </html>
